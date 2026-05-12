@@ -1,0 +1,15 @@
+/* Card.css */
+.custom-card {
+  background-color: var(--white);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow);
+  padding: var(--spacing-3);
+  transition: var(--transition);
+  border: 1px solid #f0f0f0;
+  overflow: hidden;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}

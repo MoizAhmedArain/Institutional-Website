@@ -1,24 +1,31 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import MainLayout from './layouts/MainLayout';
+// Import Pages (To be created)
+import Home from './pages/Home';
+import Courses from './pages/Courses';
+import EBooks from './pages/EBooks';
+import Admissions from './pages/Admissions';
+import Fees from './pages/Fees';
+import AdminLayout from './layouts/AdminLayout';
+import Login from './pages/Admin/Login';
+import Dashboard from './pages/Admin/Dashboard';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<MainLayout><Home /></MainLayout>} />
+        <Route path="/courses" element={<MainLayout><Courses /></MainLayout>} />
+        <Route path="/ebooks" element={<MainLayout><EBooks /></MainLayout>} />
+        <Route path="/apply" element={<MainLayout><Admissions /></MainLayout>} />
+        <Route path="/fees" element={<MainLayout><Fees /></MainLayout>} />
+        
+        {/* Admin routes */}
+        <Route path="/admin/login" element={<Login />} />
+        <Route path="/admin" element={<AdminLayout><Dashboard /></AdminLayout>} />
+      </Routes>
+    </Router>
   );
 }
 
