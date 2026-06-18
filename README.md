@@ -1,4 +1,4 @@
-# School Website Project
+# Institutional Website Project
 
 This is a complete full-stack web application for a School, built using React.js for the frontend and Node.js + Express + MongoDB for the backend.
 
